@@ -1,0 +1,12 @@
+study,category,domain,priority
+grail,study,crossing the bridge,2
+grail,study,black knight battle,1
+crossing the bridge,event,question,1
+crossing the bridge,situation,on the bridge of death,1
+crossing the bridge,aspect,knowledge,3
+crossing the bridge,aspect,preference,2
+crossing the bridge,aspect,fear,1
+crossing the bridge,subject,Arthur,4
+crossing the bridge,subject,Lancelot,3
+crossing the bridge,subject,Galahad,2
+crossing the bridge,subject,Bedevere,1

@@ -1,0 +1,5 @@
+submitted,respondent,study,aspect,phrasing,type,event,situation,subject,question,part,order,answer
+1623336989,user@domain.com,crossing the bridge,preference,What is your favorite color?,knight,question,on the bridge of death,Arthur,color,value,1,purple
+1623337001,user@domain.com,crossing the bridge,preference,What is your name?,knight,question,on the bridge of death,Arthur,name,first,1,Arthur
+1623337001,user@domain.com,crossing the bridge,preference,What is your name?,knight,question,on the bridge of death,Arthur,name,last,1,King of the Britons
+1623337015,user@domain.com,crossing the bridge,preference,What is your quest?,knight,question,on the bridge of death,Arthur,quest,value,1,To seek the Holy Grail

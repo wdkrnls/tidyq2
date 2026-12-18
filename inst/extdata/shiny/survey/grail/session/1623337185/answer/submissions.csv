@@ -1,0 +1,5 @@
+submitted,respondent,study,aspect,phrasing,type,event,situation,subject,question,part,order,answer
+1623337185,user@domain.com,crossing the bridge,preference,What is your favorite color?,knight,question,on the bridge of death,Arthur,color,value,1,blue
+1623337185,user@domain.com,crossing the bridge,preference,What is your favorite color?,knight,question,on the bridge of death,Arthur,color,feedback,1,Feedback isn't working!
+1623337190,user@domain.com,crossing the bridge,preference,What is your name?,knight,question,on the bridge of death,Arthur,name,feedback,1,Feedback isn't working!
+1623337201,user@domain.com,crossing the bridge,preference,What is your quest?,knight,question,on the bridge of death,Arthur,quest,feedback,1,Feedback seems to be working.

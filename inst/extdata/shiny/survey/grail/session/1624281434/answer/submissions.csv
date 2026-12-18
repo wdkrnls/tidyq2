@@ -1,0 +1,6 @@
+submitted,respondent,study,aspect,phrasing,type,event,situation,subject,question,part,order,answer
+1624281434,user@domain.com,crossing the bridge,preference,What is your favorite color?,knight,question,on the bridge of death,Arthur,color,value,1,yellow
+1624281445,user@domain.com,crossing the bridge,preference,What is your name?,knight,question,on the bridge of death,Arthur,name,first,1,Kyle
+1624281445,user@domain.com,crossing the bridge,preference,What is your name?,knight,question,on the bridge of death,Arthur,name,last,1,Poppins
+1624281462,user@domain.com,crossing the bridge,preference,What is your quest?,knight,question,on the bridge of death,Arthur,quest,value,1,To figure out if the permissions changes are related to Shiny.
+1624281467,user@domain.com,crossing the bridge,knowledge,What is the maximum air speed of an unladen swallow?,knight,question,on the bridge of death,Arthur,swallow,value,1,42320

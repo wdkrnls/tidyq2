@@ -1,0 +1,23 @@
+form,part,interface,parameter,order,setting
+name,first,textInput,label,1,First:
+name,first,textInput,width,1,150
+name,first,textInput,placeholder,1,e.g. Arthur
+name,last,textInput,label,1,Last:
+name,last,textInput,width,1,300
+name,last,textInput,placeholder,1,e.g. King of the Britons
+quest,value,textInput,label,1,Quest:
+quest,value,textInput,width,1,500
+quest,value,textInput,placeholder,1,e.g. To seek the Holy Grail!
+color,value,radioButtons,label,1,Color:
+color,value,radioButtons,choices,1,blue
+color,value,radioButtons,choices,2,yellow
+color,value,radioButtons,choices,3,purple
+speed,value,numericInput,label,1,Speed (in MPH):
+speed,value,numericInput,value,1,0
+wound,peril,switchInput,label,1,Too much Peril? (yes/no):
+wound,peril,switchInput,value,1,FALSE
+wound,peril,switchInput,onLabel,1,Yes!
+wound,peril,switchInput,offLabel,1,No
+wound,peril,switchInput,onStatus,1,danger
+wound,peril,switchInput,offStatus,1,warning
+wound,peril,switchInput,width,1,100.00%

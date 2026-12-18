@@ -1,0 +1,113 @@
+---
+title: "TidyQ2"
+output: github_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyq2)
+```
+
+## Overview
+
+This package provides a framework for making and serving surveys: sets of questions for which you want to know the answer. It provides tools for generating them, and collecting the results using that framework all built on top of the framework provided by `tidyfs`.
+
+The framework centers around the idea that context is crucially important for interpreting data. The question becomes, how do we systematically capture that context? There are only a few fundamental concepts necessary to establish a definitive context within which to interpret the results of the vast majority of comparative experiments.
+
+These concepts are:
+
+```{r}
+tidyq2_conceptual_framework()
+```
+
+That's it. There are a few additional concepts necessary to define the user interface to this framework, but those aren't part of the core essence capturing context, which is modeled closely on the computational model used by R. This is a far more restricted complementary approach when compared to the full flexibility of the tidyfs system, but can provide a standardized approach which could be built on, which may be beneficial for some projects.
+
+## Details
+
+This is a stub for now, but see the tidyfs template column descriptions for details.
+
+## TODO
+
+- [ ] Should have an argument when making the app to hide the more complex interface.
+- [X] Prioritization orders seem to be reversed.
+  - I fixed by removing desc.
+- [X] Re-prioritizing situation does not reorder the data.
+  - This was probably caused by user confusion about arrangement priority.
+- [ ] There should be an indicator of the value of the remaining questions.
+  - This should be doable with the provided priorities, treating them as areas
+    to be summed up to provide a fraction, so that you could say 90% of short
+    term value created.
+- [ ] There should be an option to view and download the questions table
+      instead of answering the questions.
+- [ ] There seems like there is a bug in the questions stack code which
+  improperly joins in events with aspects. This is evidently an issue
+  with the surveys in development.
+  - Events should be associated with particular questions. For example,
+    you should expect drag races to concern themselves with questions about
+    top speeds and accelerations for the cars involved. Asking about cats doesn't
+    make much sense. There might be multiple events to answer the same question, 
+    but they are not synonymous with aspects. This suggests to me that 
+    `realizable_events` needs an additional column.
+- [ ] Should provide a table of all R packages to look for to find interfaces.
+- [X] Need a meaningful help section.
+- [X] Now filtering to only remaining questions is broken again. Why?
+- [X] Feedback clicking is broken again. I noticed clicks happen when they shouldn't.
+  - Submit doesn't seem to be working too good by itself.
+  - What I'm seeing is that the questions stack is getting triggered by submit answer. Why?
+    - The reason was that reactiveVal for `old_answers` was triggering it.
+    - Isolating that fixed that problem, but may have caused another.
+- [ ] If Recommended check box is re-clicked, the app should reset arrangement to default along with
+  all of the other priorities.
+- [X] Questions do not automatically rearrange when I change their priority order in the app.
+  - I confirmed that Shiny is recognizing changes in the arrangement order. So, somehow the function
+    isn't responding to changes.
+  - It looks like maybe I have fixed it by performing the anti_join on the tidy side instead of the 
+    shiny side.
+- [X] No way to control which aspects you care about in different situations for the same type.
+  - Application for making a survey: I want to be able to control which aspects are studied
+    in which situations. Performance aspects make sense in a different set of situations than trade
+    aspects.
+  - There are a few ways I see of making this possible: 
+    - modify the `studied_situations` template to replace type with aspect and maybe move type to
+      `studied_aspects`.
+    - modify the `studied_aspects` template to also include situation.
+  - I came up with a fix by adding the situation column to `studied_aspects`. This broke a lot in the 
+    app and may have broken the question arrangement prioritization.
+- [X] The prioritization `selectInput` goes away when I unclick the use recommended priorities. Why?
+  - If anything, the opposite behavior should be used.
+  - I solved by splitting up the user interfaces and adding an `isTruthy` to the reactive block generating
+    the choices for prioritization.
+- [X] Deselecting questions no longer updates the displayed questions. This used to work. Why did it break?
+  - It's weirder than that. I can deselect one of the questions and the table will be updated to exclude it,
+    but I cannot deselect any of the other questions.
+  - I fixed by un-listing applicable_questions. I guess when I made that change it broke it silently. Weird.
+- [ ] Subject framing just doesn't seem to work for one survey but not the others. Why not?
+- [X] There needs to be the capability to optionally filter out already answered questions.
+- [X] Bug where `survey_table_edit` deletes the table and overwrite the original.
+  - Temporary fix where it will error out if it attempts to do this.
+- [X] Warning: Error in : Join columns must be present in data.
+  x Problem with `study`.
+  - Caused by using type information independent of study and no type priorities in grail.
+- [X] Parts should be namespace'd so that parts can't have the same name as other shiny elements
+- [X] Feedback should be reset and hidden when anything happens to the prioritization interface
+- [ ] Consider allowing phrasings to use context variables.
+- [ ] The respondent should have to opt in to making their own prioritization.
+  - This means they should have to click a check box.
+  - Then after clicking this check box the available list of options increases.
+  - By default the respondent should be able to choose which subjects to look
+    at and what questions to be asked, but everything else should use the same
+    default prioritization until they click the check box.
+- [ ] There needs to be tools to make it easier to add new questions.
+  - [ ] Copy over questions from other surveys into new ones.
+  - [ ] Creating the right data frames from functions.
+  - [X] Shiny widget that previews what the new interface looks like.
+  - [ ] Shiny app that facilitates the creation and management of surveys and study decks.
+    - Switches projects and creates or renames surveys
+    - Assigns default priorities
+    - Creates and renames studies
+    - Fills out descriptions for aspects and types
+- [ ] There needs to be support for dynamically loading data from R functions instead of
+  manually specifying the parameters.
+  - This would be primarily for loading data from interactive plots or images
+    - for example: showing a question where there are multiple diagrams consistent
+      with a reference identifier and asking which is the most relevant to the application.

@@ -1,0 +1,6 @@
+question,aspect,form,phrasing
+name,preference,name,What is your name?
+quest,preference,quest,What is your quest?
+color,preference,color,What is your favorite color?
+swallow,knowledge,speed,What is the maximum air speed of an unladen swallow?
+black,health,wound,Have you been hurt badly enough to yield?
